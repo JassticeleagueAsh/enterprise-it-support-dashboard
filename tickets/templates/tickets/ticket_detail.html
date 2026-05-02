@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ticket Detail</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f172a;
+            color: white;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        .section {
+            background: #334155;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            white-space: pre-line;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #93c5fd;
+            margin-bottom: 8px;
+        }
+
+        a {
+            color: #93c5fd;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            padding: 10px 14px;
+            border-radius: 6px;
+            margin: 15px 8px 15px 0;
+        }
+
+        .ai-btn {
+            background: #8b5cf6;
+        }
+
+        .meta {
+            color: #cbd5e1;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .sla-good {
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .sla-critical {
+            color: #fbbf24;
+            font-weight: bold;
+        }
+
+        .sla-breached {
+            color: #ef4444;
+            font-weight: bold;
+        }
+
+        .sla-completed {
+            color: #3b82f6;
+            font-weight: bold;
+        }
+
+        .ai-box {
+            background: linear-gradient(135deg, #312e81, #1e1b4b);
+            border: 1px solid #8b5cf6;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <a href="/">← Back to Dashboard</a>
+
+    <h1>{{ ticket.title }}</h1>
+
+    <a class="btn" href="{% url 'update_ticket' ticket.id %}">
+        Update Ticket
+    </a>
+
+    <a class="btn ai-btn" href="{% url 'generate_ai_recommendation' ticket.id %}">
+        Generate AI Copilot Recommendation
+    </a>
+
+    <div class="meta">
+        <strong>User:</strong> {{ ticket.user_name }} <br>
+        <strong>Location:</strong> {{ ticket.user_location }} <br>
+        <strong>Category:</strong> {{ ticket.category }} <br>
+        <strong>Priority:</strong> {{ ticket.priority }} <br>
+        <strong>Status:</strong> {{ ticket.status }} <br>
+        <strong>Assigned To:</strong> {{ ticket.assigned_to|default:"Unassigned" }} <br>
+        <strong>SLA Due:</strong> {{ ticket.sla_due }} <br>
+        <strong>SLA Status:</strong>
+
+        {% if ticket.sla_status == "On Track" %}
+            <span class="sla-good">On Track</span>
+        {% elif ticket.sla_status == "Critical" %}
+            <span class="sla-critical">Critical</span>
+        {% elif ticket.sla_status == "Breached" %}
+            <span class="sla-breached">Breached</span>
+        {% else %}
+            <span class="sla-completed">Completed</span>
+        {% endif %}
+    </div>
+
+    {% if ticket.ai_recommendation %}
+    <div class="section ai-box">
+        <div class="label">AI Copilot Recommendation</div>
+        {{ ticket.ai_recommendation }}
+    </div>
+    {% else %}
+    <div class="section ai-box">
+        <div class="label">AI Copilot Recommendation</div>
+        No recommendation generated yet. Click the AI Copilot button above.
+    </div>
+    {% endif %}
+
+    <div class="section">
+        <div class="label">Issue Description</div>
+        {{ ticket.description }}
+    </div>
+
+    <div class="section">
+        <div class="label">Root Cause</div>
+        {{ ticket.root_cause|default:"Not added yet" }}
+    </div>
+
+    <div class="section">
+        <div class="label">Resolution Steps</div>
+        {{ ticket.resolution_steps|default:"Not added yet" }}
+    </div>
+
+    <div class="section">
+        <div class="label">Escalation Notes</div>
+        {{ ticket.escalation_notes|default:"No escalation notes" }}
+    </div>
+
+    <div class="section">
+        <div class="label">Preventative Action</div>
+        {{ ticket.preventative_action|default:"Not added yet" }}
+    </div>
+
+    <div class="section">
+        <div class="label">Resolved By</div>
+        {{ ticket.resolved_by|default:"Not resolved yet" }}
+    </div>
+
+    <div class="section">
+        <div class="label">Resolved At</div>
+        {{ ticket.resolved_at|default:"Not resolved yet" }}
+    </div>
+</div>
+
+</body>
+</html>
